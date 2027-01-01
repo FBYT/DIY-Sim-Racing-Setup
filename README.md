@@ -137,7 +137,114 @@ So far, known issues of this are:
 But it has been holding great throughout the many times I and several others have used it, so I plan to keep it unless something actually breaks.
 
 ## WheelBase
+This was probably the most interesting, yet also frustrating part of this entire build. My first plan for this was simple and really cheap. I was inspired mainly by a YouTuber named "ZUDU MaLLi" from this video:
 
+<a href="https://www.youtube.com/watch?v=07ToewIZJbE">
+  <img src="https://i.ytimg.com/vi/07ToewIZJbE/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLC083XNZgnzIGjZ3E1v3n2gGagr-g" width="400" alt="DIY Sim Wheel tutorial"/>
+</a>
+
+My blueprint:
+<p align="center">
+  <img width="375" height="375" alt="Sim Wheel Blueprint" src="https://github.com/FBYT/DIY-Sim-Racing-Setup/blob/main/Pictures/Blueprint%20of%20Sim%20Wheel%20V1.jpeg"/>
+</p>
+
+The design and idea was simple. The Arduino for my pedals and shifter would sit at the top left. An M8 threaded rod would be held up by two 608ZZ bearings. Two RS775 motors would be connected to that rod to simulate force feedback. But RS775 motors have very low torque of about 0.2Nm. So, I added GT2 pulleys, 80-20 tooth to give me a ratio of 1:4 and multiplying the torque to 0.8Nm, totaling 1.6Nm. To power those motors I used a 12 Volts 20 Amps SMPS plugged directly into the wall. 
+
+A BTS7960 would control the two motors, connected to an STM32F401CCU6 black pill board with the EMC software pre-installed. Of course, I didn't forget cooling, so my idea was to use 4 fans as I planned to enclose the setup. Two directly on top of the motors, one set as exhaust on the top right, and lastly a small one on top of the BTS7960 incase it got hot. 
+
+To read the wheel positions, I used a _LPD3806-600BM-G5-24C - 600 P/R, 2-Phase_ rotary encoder. This one was the odd choice since the most obvious choice should have been a magnetic encoder, something like the MT6701. But, in all honestly, back then I didn't do my research properly so I ended up making that expensive mistake and decided to stick to it. But, I did add another 80-20 tooth pulley to multiply the PPR to 2400 instead, which gave the simulation plenty of room to calculate my wheel positions. The Hub I made earlier would be bolted to the M8 rod and the wheel would be slotted in nicely. Overall, it came out like this:
+
+<p align="center">
+  <img width="375" height="375" alt="Sim Wheel V1" src="https://github.com/FBYT/DIY-Sim-Racing-Setup/blob/main/Pictures/Sim%20Wheel%20V1.jpeg"/>
+</p>
+
+And it worked! I was able to play Assetto Corsa smoothly with it. But, as I tested it, I found several issues and things I did not like:
+<ol type="number">
+  <li>The FFB was actually really low and I barely felt anything.</li>
+  <li>The bolt clamping the hub to the rod would come loose often and the hub would slip, resulting in the wheel loosing further FFB feel.</li>
+  <li>The weight was too light and the board would sometimes lift up from the desk when turning the wheel.</li>
+</ol>
+
+I was actually kind of disappointed as I expected those high snapping forces when a car crashed, instead I was met with a wheel that moved less than an inch. The only thing I barely felt were tiny vibrations. So, I went to YouTube once again and came across a Direct Drive wheel. Mainly, two videos from "CNCDan" (once again, thanks) and "Visal vyasan" inspired me to make this:
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=X-Dd3wjQ4uM">
+    <img src="https://i.ytimg.com/vi/X-Dd3wjQ4uM/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCRTl_h93-kD8ElkFMM0JIjP8AZ9g" width="400" alt="DIY Sim Wheel tutorial"/>
+  </a>
+
+  <a href="https://www.youtube.com/watch?v=VL34nnuZUFQ">
+    <img src="https://i.ytimg.com/vi/VL34nnuZUFQ/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLDGoi9q1y6POJMcO5K2-J4FV-8CCg" width="400" alt="DIY Sim Wheel tutorial"/>
+  </a>
+</p>
+
+My blueprint:
+<p align="center">
+  <img width="375" height="375" alt="Sim Wheel Blueprint 2" src="https://github.com/FBYT/DIY-Sim-Racing-Setup/blob/main/Pictures/Blueprint%20of%20Sim%20Wheel%20V2.jpeg"/>
+</p>
+
+The idea was to use a hoverboard motor to give me that torque I so badly wanted to experience. Unlike V1 however, the final outcome became quite different from my planned blueprint.
+
+The hardest part for me was actually finding a hoverboard motor and the board I needed since these two parts were not locally available and online prices for them were ridiculously high. Thankfully, after quite some back and forth I found a used hoverboard motor online for a reasonable price. The cheapest controller I found, namely the ODESC V4.2, I had to import and ended up costing me a lot anyways.
+
+This is where I ran into an issue again. I did not have power tools, so I couldn't modify the motor where I needed. Thankfully, a workshop near me agreed to help me with that task. So, I sat down and finally researched on 3D Printing Services, finding them cheap enough to print the front shaft([Motor Mount.stl](./Designs/Motor%20Mount.stl)) and the back pulley([Pulley.stl](./Designs/Pulley(Used%20as%20bearing%20housing).stl)) from Visal vyasan's video.
+
+However, I ran into an issue again. First, the back pulley actually did not fit my motor and in my haste I did not notice that the video I followed used a slightly different hoverboard motor, rendering the pulley useless. Second, the front shaft that was made with metal in the video, I had printed it in PLA+ which was much weaker and would not hold the weight of the motor like it was supposed to.
+
+But, after some thought I came up with a great solution. A bearing cradle! I repurposed the two 608ZZ bearings from V1 and stuck them underneath the motor, creating a small square hole in the base. This worked perfectly and I didn't have to worry about the front shaft cracking from the weight of the motor. As for the pulley, I repurposed an 80 tooth pulley and extended its bore to around 18mm instead so it slid into the shaft. 
+
+Though, since I had to make the pulley rotate with the bell of the motor and not the shaft, I had to find a... unique workaround. First, I took away the screws that came with the pulley to clamp on a rod. I cut off the head of two nails and stuck them inside those pre-made holes. The other end of that nail was buried inside a PVC Board that extended from both sides toward two motor screw holes and replaced the motor screw with a longer one so it clamped the PVC Board to the motor body as well. In this way, when the bell of the motor rotated, the nails would push to rotate the pulley as well even as the shaft stayed still. I then used the same belt and encoder from my previous setup.
+
+Holding the back shaft still was another issue I came across since I wanted the front body to transfer the torque and the back shaft to remain still. I managed to hold the shaft using a RS775 motor mount I had, lifted up using two wood blocks nailed into the base. My first thoughts were to use simple PVC Board or even wood to stop the shaft from rotating with the motor(this failed horribly and was replaced as you will see later). I hooked the motor to my ODESC V4.2, powered by a 24 Volt 15 Amps SMPS, loaded the FFBeast firmware onto the board and voila! My first DD Wheel was ready for use.
+
+<p align="center">
+  <img width="366" height="304" alt="Sim Wheel V2" src="https://github.com/FBYT/DIY-Sim-Racing-Setup/blob/main/Pictures/Sim%20Wheel%20V2.jpeg"/>
+</p>
+
+I nailed an extra wall to the front and added a 6008DU bearing at the front to keep the motor in place and not spring out of the cradle during FFB spikes. But, this version, while it worked great and gave me the FFB I craved, had several issues:
+<ol type="number">
+  <li>The piece holding the shaft to the mount wore off really fast and killed the FFB mid-race.</li>
+  <li>Due to some alignment issues the front shaft was not perfectly centered and so the front wall would move up and down as the motor rotated.</li>
+  <li>The bearing was not properly secured.</li>
+  <li>The raw firmware settings were holding the motor back.</li>
+  <li>The wheel sat too close and my hands kept hitting either the wall or the base of the build.</li>
+  <li>The board and SMPS were not clamped properly and slid around the base and jerked when FFB struck sometimes.</li>
+  <li>The base was way bigger than it needed to be</li>
+</ol>
+
+So, I worked on it a bit more and managed to fix several issues and add some safety nets, leading me to V3:
+
+<p align="center">
+  <img width="225" height="400" alt="Sim Wheel V3" src="https://github.com/FBYT/DIY-Sim-Racing-Setup/blob/main/Pictures/Sim%20Wheel%20V3.jpeg"/>
+</p>
+
+This one was a good upgrade from the last. I swapped out the PVC/Wood shaft clamp for a solid metal one that bolted to my RS775 mount and held the shaft firmly tight, resulting into almost zero play. In my research I found back EMF can brick my PSU, or worse, destroy my board, and I was moving my motor a lot to test stuff back then. So, I added three 24 volt relays with 1N4007 diodes across their coil pins for flyback protection, for each of the phase wires. Meaning, when the PSU turned off the connection between the motor and controller would break and no amount of rotating the motor would send any voltage back to the controller or PSU.
+
+I also shortened the base and swapped out the front wall. Instead, I reused the pulley I 3d printed as a front bearing housing, holding the motor straight without crowding the space.
+
+This version was already near perfect. But I still wanted a few more things, like:
+<ol type="number">
+  <li>A cooling system for my ODESC, the motor, and the entire setup after it's enclosed.</li>
+  <li>Bring everything together and keep all the boards in the hub. So, my shifter and pedals connect directly to the side of my wheel base like in a commercial wheel.</li>
+  <li>A nice proper enclosure.</li>
+  <li>Paddle Shifters</li>
+</ol>
+
+So, I sat back to work on improving this further and developed it into V4, and eventually V5:
+
+<p align="center">
+  <img width="262" height="369" alt="Sim Wheel V4" src="https://github.com/FBYT/DIY-Sim-Racing-Setup/blob/main/Pictures/Sim%20Wheel%20V4.jpeg"/>
+  <img width="303" height="256" alt="Sim Wheel V5" src="https://github.com/FBYT/DIY-Sim-Racing-Setup/blob/main/Pictures/Sim%20Wheel%20V5.jpeg"/>
+</p>
+
+Now, I know, this looks very cluttered. But I managed to finish what I wanted to achieve. I introduced a cooling system for my ODESC([ODESC4.2 Cooling designs.png](./Designs/ODESC4.2%20Cooling%20designs.png)), my motor, and the whole system. A top fan blow air directly onto the motor, the smaller fan from way before pushes air onto the heatsink of my ODESC, and a bottom fan pushes air out of the system. My fans were 12 Volt, so I had to use a buck convertor to transform my 24 Volt into a safe 12 Volts. 
+
+Fun Fact, I actually blew my original buck convertor along with my 24 Volt 15 Amps SMPS due to ONE wrong connection(connecting the OUT terminals to the PSU instead). So, I had to spend extra money and found a 24 Volt 20 Amps SMPS instead, and opted to use the _XL4015 DC-DC Step-Down Buck Converter_ along with 1N5408 diodes on both its IN and OUT terminals to prevent the same mistake from ruining my parts again.
+
+Lastly, I moved my Arduino Leonardo to the very back right above the buck convertor instead and added a _TM1638 Display Module_ using an Arduino Pro Micro I unnecessarily bought for something I don't remember, and SimHub to enhance the setup. Using a USB hub, I connected all three boards(ODESC V4.2, Arduino Leonardo, and Arduino Pro Micro) to a single USB cable, enclosed the setup and everything was done!
+
+The FFB worked great. I had Pedals. I had H-shifters. Happy ending, right?
+Well, not really. You see, I still wanted... paddle shifters. Now, I didn't mention this, but I did get the paddle shifters to work at one point, and you can even see them in the V5 image above. That time, I ran the wires directly from my limit switches to the board. The tangling was not really a problem cause I considered that and used a long thick cable. But after enclosing the setup, that technique didn't work anymore due to lack of space for the wire to flex. 
+
+Thus, I sat down to work again, still working to find a solution to make the paddle shifters work. So far, this is it. But I will update this when I have a better version, hopefully, soon.
 # 📜 Licensing
 
 This project uses a dual-licensing approach to cover both software and hardware/media assets:
