@@ -83,12 +83,17 @@ I plan on improving this in the near future, but for now this is what I'm workin
 
 ## Pedals
 This was arguably the most physically demanding part I had to accomplish. As mentioned before, I did not have any access to power tools. Just basic handsaws and a hacksaw blade. So, I had to put in a whole ton of effort just to cut out the parts I needed. For the pedals I watched several videos. Since this was the most ergonomically challenging part, I had to find a design that worked with the limited resources I had(I didn't plan to use 3D printing cause I thought online 3D printing services would be too expensive😅). Two videos stood out to me.
+
 <a href="https://www.youtube.com/watch?v=44LWekyILmk">
   <img src="https://i.ytimg.com/vi/44LWekyILmk/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAYTh2fv0IdfhtYtt868ctOBN-HLg" width="400" alt="DIY Sim Pedals tutorial"/>
 </a>
+
 This one by "CNCDan".
+
 <a href="https://www.youtube.com/watch?v=5Pex7cJlhsA">
   <img src="https://i.ytimg.com/vi/5Pex7cJlhsA/hqdefault.jpg?sqp=-oaymwEmCKgBEF5IWvKriqkDGQgBFQAAiEIYAdgBAeIBCggYEAIYBjgBQAE=&rs=AOn4CLAgGmmGHGbaAFMyJcboHXoxKC-QYw" width="400" alt="DIY Sim Pedals tutorial"/>
+</a>
+
 And specifically this one by "DAZ Projects". This video is what inspired the design of my own pedals while the first video gave the idea for the brake pedal. Since, I had an H-shifter I decided to go with a 3-pedal design, obviously. I also wanted the feel to be as accurate as I can make it.
 
 <p align ="center">
