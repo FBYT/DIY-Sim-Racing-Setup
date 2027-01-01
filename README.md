@@ -117,11 +117,11 @@ I used an M8 thread rod from the joint through a spare _25GA 370 Series DC Gear 
 
 For the Clutch, I followed a similar structure to the Gas Pedal, but switched to two extension springs in parallel. This doesn't give me the over-center feel of an actual Clutch but it does make it noticeably stiffer than the throttle for better immersion. Since the clutch acts more like an on/off switch, I swapped the potentiometer for a _SS49E Hall Effect Sensor_ with a N52 neodymium magnet located at the rod that holds the springs.
 
-My biggest mistake here was presuming the Clutch would face lesser force than both the Throttle and the Brake, when in reality it face a big amount of force when shifting gears in a race really fast because you have to slam down on the clutch multiple times. Because of that wrong assumption I made the structure out of the 5mm wood, which is why it broke a few times and I had to reinforce it a few times. Currently, I don't have the wood to change it. But when I do, I might probably swap it out.
+My biggest mistake here was presuming the Clutch would face lesser force than both the Throttle and the Brake, when in reality it faces a big amount of force when shifting gears in a race really fast cause of having to slam the clutch multiple times. Because of that wrong assumption I made the structure out of the 5mm wood, which is why it broke a few times and I had to reinforce it a few times. Currently, I don't have the wood to change it. But when I do, I might probably swap it out.
 
-Also, I made the base of each pedal out of 8mm thick PVC Board and screw them down on a piece of 17mm wood board with proper spacing(Again, this is based on feel and comfort rather than actual distance between pedals from a real car).
+Also, I made the base of each pedal out of 8mm thick PVC Board and screwed them down on a piece of 17mm wood board with proper spacing(Again, this is based on feel and comfort rather than actual distance between pedals from a real car).
 
-Overall, I connected everything to an RJ45 connector and used the code from the first video(Thank you CNCDan) to simulate the wheels. You can find the code I use currently [here](./Code) [Last updated around November 2026] 
+Overall, I connected everything to an RJ45 connector and used the code from the first video(Thank you CNCDan) with an Arduino Leonardo for simulation. You can find the code I use currently [here](./Code) [Last updated around November 2026] 
 
 It took quite a bit of tweaking as I did face quite a few issues with ghost signals, load cell not working, signals leaking and mixing etc. But, after some effort, I managed to get it just right. I went for a black and red aesthetic look, because I like those two colors, along with an attempt to draw on a stylish GT logo, which I failed at but thankfully didn't turn out too bad. Finally, I used some more spare wood to properly prop up the pedals in the right angle and it was done!
 
