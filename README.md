@@ -23,12 +23,12 @@ To strengthen the wood(according to Gemini so forgive me if it's wrong) I mixed 
 
 <img width="400" height="392" alt="image" src="https://github.com/FBYT/DIY-Sim-Racing-Setup/blob/main/Pictures/Finished%20Wheel_.jpeg"/>
 
-The bolts were installed to latched onto a custom made wooden hub.
+The bolts were installed to latch onto a custom wooden hub.
 
 <img width="325" height="305" alt="image" src="https://github.com/user-attachments/assets/bb71ce3b-7f20-444b-a075-c1d488883c46"/>
 
 ## H-Shifter
-This is actually what this whole project started with. Manual cars always fascinated me(Also I was watching Initial D at the time of building this). Since I didn't have access to one I thought of trying to craft one myself. So, I brought some limit switches, and Arduino Leonardo and got down to work with some leftover PVC Board I had.
+This is actually what this whole project started with. Manual cars always fascinated me(Also, I was watching Initial D at the time of building this). Since I didn't have access to one I thought of trying to craft one myself. So, I brought some limit switches, and Arduino Leonardo and got down to work with some leftover PVC Board I had.
 
 This is where I have to give credits to a YouTuber called "Tech at Home". His tutorial is what I followed to build my first Prototype of the 6+1 H-Shifter.
 
@@ -41,24 +41,25 @@ My Prototype(Note, this picture was taken after I had already built my current v
 
 <img width="320" height="320" alt="H-Shifter V1" src="https://github.com/FBYT/DIY-Sim-Racing-Setup/blob/main/Pictures/H-Shifter%20V1.jpeg"/>
 
-The idea was simple. A simple square structure with a custom U-clamp that followed the stick and helped it click into place via two metal clips. The top PVC board would have the H pattern with limit switches installed underneath in such a way that when the stick clicks into place, the switch at that gear position would be pressed. I connected the switches to an Arduino Leonardo(programmed with a simple code) and it was done!
+The idea was simple. A simple square structure with a custom PVC U-Bracket held via two L-Brackets that followed the stick and helped it click into place via two metal clips. The top PVC board would have the H pattern with limit switches installed underneath in such a way that when the stick clicks into place, the switch at that gear position would be pressed. I connected the switches to an Arduino Leonardo(programmed with a simple code) and it was done!
 
 However, this design came with quite a few issues:
 <ol type="number">
 <li>The structure was very loose and flimsy. Shifting each time caused it to bend slightly and be at risk of breaking(which it did a few times).</li>
 <li>The clicks were inconsistent. At each gear, the stick clicked in somewhat different and sometimes didn't travel all the way. Though I did edit the prototype to make this better it still was a clear issue that drove out the immersion.</li>
-<li>Hard to keep still. It didn't have any latch or clamps attached so I would just press the bottom board under the table to keep it still. This resulted in the shifter being in a very awkward position too.</li>
+<li>Hard to keep still. It didn't have any latch or clamps attached, so I would just trap the bottom board under my desk to keep it still. This resulted in the shifter being in a very awkward position too.</li>
 <li>The centering spring was too loose.</li>
+<li>At the time the design lacked a shifter knob.</li>
 <li>Plainly speaking, this looked bad aesthetically as well.</li>
 </ol>
 
-Funnily enough, I actually did not touch this H-Shifter until after I was done making my first pedals and Wheel base prototypes. But when I did, I developed it into a proper version 2:
+I actually didn't touch this H-Shifter until after I was done making my first pedals and Wheel base prototypes. But when I did, I developed it into a proper version 2:
 
 <img width="310" height="405" alt="H-Shifter V2" src="https://github.com/FBYT/DIY-Sim-Racing-Setup/blob/main/Pictures/H-Shifter%20V2.jpeg"/>
 
-This already fixed several of the issues. The box was made of solid wood so it was much more rigid. I replaced the center spring for a stronger one which made the feel better. Instead of running wires, I attached an RJ45 connector on the Arduino Leonardo and the shifter for better connection. Aesthetically, this version looked much more appealing. 
+This already fixed several issues. The box was made of solid wood so it was much more rigid. I replaced the center spring for a stronger one which made the feel better. Instead of running wires directly to the Leonardo, I attached an RJ45 connector on the Arduino Leonardo and the shifter for better connection. Aesthetically, this version looked much more appealing. 
 
-However, despite solving some, a lot of the issues still remained. I had changed the style of the clips, moving from two clips that changed positions to an individual clip for each gear slot. But the clip inconsistency was still there, and sometimes the clips snapped off due to it being held on only by glue underneath. The placement was still an issue. The wiring underneath was very messy and disorganized and often got twisted together when the stick moved around, causing some connections to sometimes open on their own.
+However, despite solving some, a lot of the issues still remained. I had changed the style of the clips, moving from two clips that changed positions to an individual clip for each gear slot. But the clip inconsistency was still there, and sometimes the clips snapped off due to it being held only by glue underneath. The placement was still an issue. The wiring underneath was very messy and disorganized, often getting twisted when the stick moved around, causing some connections to sometimes snap open on their own.
 
 <img width="257" height="456" alt="H-Shifter Old Wiring" src="https://github.com/FBYT/DIY-Sim-Racing-Setup/blob/main/Pictures/H-Shifter%20Old%20wiring.jpeg"/>
 
@@ -81,6 +82,25 @@ But, this version carries a few issues I would say:
 I plan on improving this in the near future, but for now this is what I'm working with.
 
 ## Pedals
+This was arguably the most physically demanding part I had to accomplish. As mentioned before, I did not have any access to power tools. Just basic handsaws and a hacksaw blade. So, I had to put in a whole ton of effort just to cut out the parts I needed. For the pedals I watched several videos. Since this was the most ergonomically challenging part, I had to find a design that worked with the limited resources I had(I didn't plan to use 3D printing cause I thought online 3D printing services would be too expensive😅). Two videos stood out to me.
+<a href="https://www.youtube.com/watch?v=44LWekyILmk">
+  <img src="https://i.ytimg.com/vi/44LWekyILmk/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAYTh2fv0IdfhtYtt868ctOBN-HLg" width="400" alt="DIY Sim Pedals tutorial"/>
+</a>
+This one by "CNCDan".
+<a href="https://www.youtube.com/watch?v=5Pex7cJlhsA">
+  <img src="https://i.ytimg.com/vi/5Pex7cJlhsA/hqdefault.jpg?sqp=-oaymwEmCKgBEF5IWvKriqkDGQgBFQAAiEIYAdgBAeIBCggYEAIYBjgBQAE=&rs=AOn4CLAgGmmGHGbaAFMyJcboHXoxKC-QYw" width="400" alt="DIY Sim Pedals tutorial"/>
+And specifically this one by "DAZ Projects". This video is what inspired the design of my own pedals while the first video gave the idea for the brake pedal. Since, I had an H-shifter I decided to go with a 3-pedal design, obviously. I also wanted the feel to be as accurate as I can make it.
+
+<p align ="center">
+  <img width="271" height="223" alt="image" src="https://github.com/FBYT/DIY-Sim-Racing-Setup/blob/main/Pictures/Pedals%20V1%201.jpeg"/>
+  <img width="250" height="186" alt="image" src="https://github.com/FBYT/DIY-Sim-Racing-Setup/blob/main/Pictures/Pedals%20V1%202.jpeg"/>
+</p>
+
+I have uploaded the designs here. But I do recommend checking out the actual videos to see a more accurate representation. Since I used only a hacksaw blade and handsaws, I avoided unnecessary extra cuts that was there for aesthetic purposes. The springs I used were solely based on feel rather than knowing their strengths, since I sourced them out of workshops and local stores that didn't have a label on them, so some discrepancy probably exists about the tightness.
+
+<img width="269" height="375" alt="Throttle" src="https://github.com/FBYT/DIY-Sim-Racing-Setup/blob/main/Pictures/Throttle.jpeg"/>
+
+For the Throttle/Gas pedal,
 
 # 📜 Licensing
 
