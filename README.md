@@ -94,7 +94,7 @@ This one by "CNCDan".
   <img src="https://i.ytimg.com/vi/5Pex7cJlhsA/hqdefault.jpg?sqp=-oaymwEmCKgBEF5IWvKriqkDGQgBFQAAiEIYAdgBAeIBCggYEAIYBjgBQAE=&rs=AOn4CLAgGmmGHGbaAFMyJcboHXoxKC-QYw" width="400" alt="DIY Sim Pedals tutorial"/>
 </a>
 
-And specifically this one by "DAZ Projects". This video is what inspired the design of my own pedals while the first video gave the idea for the brake pedal. Since, I had an H-shifter I decided to go with a 3-pedal design, obviously. I also wanted the feel to be as accurate as I can make it.
+And specifically this one by "DAZ Projects". This video is what inspired the design of my own pedals while the first video gave the idea for the loadcell brake pedal and the code for functionality. Since, I had an H-shifter I decided to go with a 3-pedal design, obviously. I also wanted the feel to be as accurate as I can make it. I worked on this with spare pieces of wood I had lying around the house, which included some 17mm boards and a 5mm small sheet.
 
 <p align ="center">
   <img width="271" height="223" alt="image" src="https://github.com/FBYT/DIY-Sim-Racing-Setup/blob/main/Pictures/Pedals%20V1%201.jpeg"/>
@@ -105,7 +105,38 @@ I have uploaded the designs here. But I do recommend checking out the actual vid
 
 <img width="269" height="375" alt="Throttle" src="https://github.com/FBYT/DIY-Sim-Racing-Setup/blob/main/Pictures/Throttle.jpeg"/>
 
-For the Throttle/Gas pedal,
+For the Throttle/Gas, I went with a single extension spring to keep it light and used a potentiometer to track how far it's been pressed. Initially, I planned and used a hall effect sensor. But the travel was too small, so I swapped to a _B10K potentiometer_. I made this using the 5mm sheet as I presumed the force applied would be less compared to the other two pedals.
+
+<img width="246" height="400" alt="Brake" src="https://github.com/FBYT/DIY-Sim-Racing-Setup/blob/main/Pictures/Brake.jpeg"/>
+
+For the Brake, I decided for the best feel to go with a load cell pedal. I made the structure out of the 17mm wood, but cut the thickness in half to make it a better fit. I did use a 200kg loadcell at first, but got scammed with a faulty one so I bought another 100kg loadcell and paired it with an _HX711 Amplifier_ to boost the load cell signals into a readable value. For some reason, I couldn't find a rose joint locally or online for a good price, so I made one from wood, and somehow it's still holding on strong(despite looking like it's already split in two). 
+
+I used an M8 thread rod from the joint through a spare _25GA 370 Series DC Gear Motor Mount_ I had and hooked an almost compressed weak spring first in an attempt to simulate the low force before hitting the strong spring and stopping at the washers for the hard stop at the end. I do realize that some kind of bushing would've been better, but unfortunately I wasn't able to find any affordable options. The brake does feel a bit stiffer than a real brake, and, in a car, the brake gradually stiffens. But due to how I designed it, the force feels almost uniform until the spring fully compresses into a hard stop. But still, I was more or less satisfied with the feel.
+
+<img width="280" height="247" alt="Clutch" src="https://github.com/FBYT/DIY-Sim-Racing-Setup/blob/main/Pictures/Clutch.jpeg"/>
+
+For the Clutch, I followed a similar structure to the Gas Pedal, but switched to two extension springs in parallel. This doesn't give me the over-center feel of an actual Clutch but it does make it noticeably stiffer than the throttle for better immersion. Since the clutch acts more like an on/off switch, I swapped the potentiometer for a _SS49E Hall Effect Sensor_ with a N52 neodymium magnet located at the rod that holds the springs.
+
+My biggest mistake here was presuming the Clutch would face lesser force than both the Throttle and the Brake, when in reality it face a big amount of force when shifting gears in a race really fast because you have to slam down on the clutch multiple times. Because of that wrong assumption I made the structure out of the 5mm wood, which is why it broke a few times and I had to reinforce it a few times. Currently, I don't have the wood to change it. But when I do, I might probably swap it out.
+
+Also, I made the base of each pedal out of 8mm thick PVC Board and screw them down on a piece of 17mm wood board with proper spacing(Again, this is based on feel and comfort rather than actual distance between pedals from a real car).
+
+Overall, I connected everything to an RJ45 connector and used the code from the first video(Thank you CNCDan) to simulate the wheels. You can find the code I use currently [here](./Code) [Last updated around November 2026] 
+
+It took quite a bit of tweaking as I did face quite a few issues with ghost signals, load cell not working, signals leaking and mixing etc. But, after some effort, I managed to get it just right. I went for a black and red aesthetic look, because I like those two colors, along with an attempt to draw on a stylish GT logo, which I failed at but thankfully didn't turn out too bad. Finally, I used some more spare wood to properly prop up the pedals in the right angle and it was done!
+
+<img width="321" height="279" alt="Pedals V2" src="https://github.com/FBYT/DIY-Sim-Racing-Setup/blob/main/Pictures/Pedals%20V2.jpeg"/>
+
+So far, known issues of this are:
+<ol type="number">
+  <li>The weak Clutch structure.</li>
+  <li>The reliability of the custom rose joint.</li>
+  <li>The Throttle potentiometer eventually wearing out from use and introducing drift.</li>
+</ol>
+
+But it has been holding great throughout the many times I and several others have used it, so I plan to keep it unless something actually breaks.
+
+## WheelBase
 
 # 📜 Licensing
 
