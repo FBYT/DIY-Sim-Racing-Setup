@@ -249,7 +249,7 @@ Thus, I sat down to work again, still working to find a solution to make the pad
 
 But so far, this is it. But I will update this when I have a better version, hopefully, soon.
 
-Costs and Expenses:
+##Costs and Expenses:
 
 # 📜 Licensing
 
