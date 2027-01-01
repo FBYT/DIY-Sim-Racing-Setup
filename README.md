@@ -239,12 +239,16 @@ Now, I know, this looks very cluttered. But I managed to finish what I wanted to
 
 Fun Fact, I actually blew my original buck convertor along with my 24 Volt 15 Amps SMPS due to ONE wrong connection(connecting the OUT terminals to the PSU instead). So, I had to spend extra money and found a 24 Volt 20 Amps SMPS instead, and opted to use the _XL4015 DC-DC Step-Down Buck Converter_ along with 1N5408 diodes on both its IN and OUT terminals to prevent the same mistake from ruining my parts again.
 
-Lastly, I moved my Arduino Leonardo to the very back right above the buck convertor instead and added a _TM1638 Display Module_ using an Arduino Pro Micro I unnecessarily bought for something I don't remember, and SimHub to enhance the setup. Using a USB hub, I connected all three boards(ODESC V4.2, Arduino Leonardo, and Arduino Pro Micro) to a single USB cable, enclosed the setup and everything was done!
+Lastly, I moved my Arduino Leonardo to the very back right above the buck convertor instead and added a _TM1638 Display Module_ using an Arduino Pro Micro I unnecessarily bought for something I don't remember, with SimHub to enhance the setup. Using a USB hub, I connected all three boards(ODESC V4.2, Arduino Leonardo, and Arduino Pro Micro) to a single USB cable, enclosed the setup and everything was done!
 
-The FFB worked great. I had Pedals. I had H-shifters. Happy ending, right?
+The FFB worked great. I had Pedals. I had an H-shifter. The tests went amazing(after some settings tweaking of course). Happy ending, right?
+
 Well, not really. You see, I still wanted... paddle shifters. Now, I didn't mention this, but I did get the paddle shifters to work at one point, and you can even see them in the V5 image above. That time, I ran the wires directly from my limit switches to the board. The tangling was not really a problem cause I considered that and used a long thick cable. But after enclosing the setup, that technique didn't work anymore due to lack of space for the wire to flex. 
 
-Thus, I sat down to work again, still working to find a solution to make the paddle shifters work. So far, this is it. But I will update this when I have a better version, hopefully, soon.
+Thus, I sat down to work again, still working to find a solution to make the paddle shifters work. Now, the very thing that might come to mind is a coiled USB cable, but I feel like that's too simple and messy and I wanted kind of a clean, slip ring-ish soultion, if you know what I mean. 
+
+But so far, this is it. But I will update this when I have a better version, hopefully, soon.
+
 # 📜 Licensing
 
 This project uses a dual-licensing approach to cover both software and hardware/media assets:
